@@ -1,0 +1,1835 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Recensement — Karminéa</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --cyan: #00b4d8;
+        --black: #0a0a0a;
+        --offwhite: #f4f3ef;
+        --gray: #6b6b6b;
+        --red: #e53935;
+        --green: #00c853;
+        --orange: #ff6b00;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--offwhite);
+        font-family: "Satoshi", system-ui, sans-serif;
+        color: var(--black);
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      ::selection {
+        background: var(--cyan);
+        color: #000;
+      }
+      header {
+        background: #fff;
+        border-bottom: 3px solid var(--black);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+      .h-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 7px 28px;
+        border-bottom: 1px solid #ddd;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--gray);
+      }
+      .h-top a {
+        color: var(--cyan);
+        transition: opacity 0.2s;
+      }
+      .h-top a:hover {
+        opacity: 0.7;
+      }
+      .h-center {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        padding: 12px 28px 10px;
+      }
+      .h-logo {
+        font-family: "Clash Display", "Barlow Condensed", sans-serif;
+        font-size: 24px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: -0.02em;
+      }
+      .h-logo em {
+        font-style: normal;
+        color: var(--cyan);
+      }
+      .h-badge {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        background: var(--black);
+        color: var(--cyan);
+        padding: 3px 9px;
+      }
+      .ticker {
+        background: var(--cyan);
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        height: 28px;
+      }
+      .t-label {
+        background: var(--black);
+        color: var(--cyan);
+        padding: 0 12px;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        font-size: 9px;
+        letter-spacing: 0.2em;
+        flex-shrink: 0;
+      }
+      .t-track {
+        display: flex;
+        gap: 44px;
+        animation: tsroll 22s linear infinite;
+        white-space: nowrap;
+      }
+      .t-track span::before {
+        content: "◆ ";
+        opacity: 0.5;
+      }
+      @keyframes tsroll {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+      .hero {
+        background: var(--black);
+        padding: 48px 28px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero::before {
+        content: "RECENSEMENT";
+        position: absolute;
+        font-family: "Clash Display", sans-serif;
+        font-size: clamp(80px, 14vw, 180px);
+        font-weight: 700;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.03);
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        white-space: nowrap;
+        pointer-events: none;
+      }
+      .h-eye {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.35em;
+        text-transform: uppercase;
+        color: var(--cyan);
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+      }
+      .h-eye::before,
+      .h-eye::after {
+        content: "";
+        width: 28px;
+        height: 1px;
+        background: var(--cyan);
+        opacity: 0.4;
+      }
+      h1 {
+        font-family: "Clash Display", "Barlow Condensed", sans-serif;
+        font-size: clamp(34px, 6vw, 70px);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: -0.03em;
+        line-height: 0.97;
+        color: #fff;
+        margin-bottom: 12px;
+      }
+      h1 em {
+        font-style: normal;
+        color: var(--cyan);
+      }
+      .h-sub {
+        font-size: 14px;
+        color: #666;
+        max-width: 440px;
+        margin: 0 auto 28px;
+        line-height: 1.65;
+      }
+      .h-stats {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 32px;
+        flex-wrap: wrap;
+      }
+      .sn {
+        font-family: "Clash Display", sans-serif;
+        font-size: 40px;
+        font-weight: 700;
+        color: var(--cyan);
+        letter-spacing: -0.03em;
+        line-height: 1;
+      }
+      .sl {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: #444;
+        margin-top: 2px;
+      }
+      .sdiv {
+        width: 1px;
+        height: 34px;
+        background: #222;
+      }
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 28px;
+      }
+      .search-sec {
+        padding: 32px 0 20px;
+      }
+      .search-bar {
+        display: flex;
+        gap: 2px;
+        border: 2px solid var(--black);
+        background: #fff;
+        overflow: hidden;
+      }
+      .search-bar input {
+        flex: 1;
+        border: none;
+        outline: none;
+        padding: 13px 16px;
+        font-family: "Satoshi", sans-serif;
+        font-size: 15px;
+        font-weight: 500;
+        background: transparent;
+        color: var(--black);
+      }
+      .search-bar input::placeholder {
+        color: #bbb;
+      }
+      .search-bar button {
+        background: var(--black);
+        color: #fff;
+        border: none;
+        padding: 0 22px;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .search-bar button:hover {
+        background: var(--cyan);
+        color: var(--black);
+      }
+      .filters {
+        display: flex;
+        gap: 6px;
+        margin-top: 9px;
+        flex-wrap: wrap;
+      }
+      .fb {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        padding: 5px 11px;
+        border: 2px solid #ddd;
+        background: transparent;
+        cursor: pointer;
+        transition: all 0.2s;
+        color: var(--gray);
+      }
+      .fb.active {
+        border-color: var(--cyan);
+        color: var(--cyan);
+        background: rgba(0, 180, 216, 0.06);
+      }
+      .fb:hover {
+        border-color: var(--black);
+        color: var(--black);
+      }
+      .sec-h {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 3px solid var(--black);
+        padding-bottom: 9px;
+        margin-bottom: 20px;
+      }
+      .sec-t {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--gray);
+      }
+      .sec-c {
+        font-family: "Clash Display", sans-serif;
+        font-size: 21px;
+        font-weight: 700;
+        color: var(--cyan);
+        letter-spacing: -0.02em;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+        gap: 2px;
+        background: var(--black);
+        border: 2px solid var(--black);
+        margin-bottom: 44px;
+      }
+      .card {
+        background: #fff;
+        display: flex;
+        flex-direction: column;
+        cursor: pointer;
+        transition:
+          transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 0.3s;
+        position: relative;
+        overflow: hidden;
+      }
+      .card:hover {
+        transform: translateY(-5px);
+        z-index: 1;
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.14);
+      }
+      .c-skin {
+        background: linear-gradient(135deg, #111, #1a2a3a);
+        height: 165px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .c-skin img {
+        height: 126px;
+        width: auto;
+        image-rendering: pixelated;
+        transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.4));
+      }
+      .card:hover .c-skin img {
+        transform: translateY(-5px) scale(1.05);
+      }
+      .c-skin-ph {
+        font-size: 52px;
+        opacity: 0.12;
+      }
+      .c-status {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        padding: 2px 7px;
+      }
+      .sv {
+        background: var(--green);
+        color: #000;
+      }
+      .sm {
+        background: var(--red);
+        color: #fff;
+      }
+      .sd {
+        background: var(--orange);
+        color: #fff;
+      }
+      .si {
+        background: #555;
+        color: #fff;
+      }
+      .c-body {
+        padding: 14px 16px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+      .c-pseudo {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--cyan);
+      }
+      .c-nom {
+        font-family: "Clash Display", "Barlow Condensed", sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: -0.01em;
+        color: var(--black);
+        line-height: 1.05;
+      }
+      .c-bio {
+        font-size: 12px;
+        color: var(--gray);
+        line-height: 1.6;
+        margin-top: 4px;
+        flex: 1;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .c-foot {
+        padding: 8px 16px;
+        border-top: 1px solid #eee;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #bbb;
+        display: flex;
+        justify-content: space-between;
+      }
+      .c-more {
+        color: var(--black);
+        transition: color 0.2s;
+      }
+      .card:hover .c-more {
+        color: var(--cyan);
+      }
+      .c-report {
+        position: absolute;
+        bottom: 34px;
+        right: 7px;
+        background: none;
+        border: none;
+        font-size: 12px;
+        opacity: 0;
+        cursor: pointer;
+        transition: opacity 0.2s;
+        padding: 2px;
+      }
+      .card:hover .c-report {
+        opacity: 0.35;
+      }
+      .c-report:hover {
+        opacity: 1 !important;
+      }
+      .empty {
+        text-align: center;
+        padding: 52px 28px;
+        background: #fff;
+        border: 2px solid var(--black);
+        margin-bottom: 44px;
+      }
+      .e-icon {
+        font-size: 40px;
+        margin-bottom: 12px;
+        opacity: 0.22;
+      }
+      .e-title {
+        font-family: "Clash Display", sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-bottom: 5px;
+      }
+      .e-sub {
+        font-size: 13px;
+        color: var(--gray);
+      }
+      .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.75);
+        z-index: 9000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s;
+        backdrop-filter: blur(4px);
+        padding: 18px;
+      }
+      .overlay.open {
+        opacity: 1;
+        pointer-events: all;
+      }
+      .modal {
+        background: #fff;
+        width: 100%;
+        max-width: 520px;
+        max-height: 90vh;
+        overflow-y: auto;
+        transform: translateY(18px) scale(0.97);
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        position: relative;
+      }
+      .overlay.open .modal {
+        transform: none;
+      }
+      .m-head {
+        background: var(--black);
+        padding: 24px;
+        display: grid;
+        grid-template-columns: 100px 1fr;
+        gap: 18px;
+        align-items: center;
+        position: relative;
+      }
+      .m-close {
+        position: absolute;
+        top: 11px;
+        right: 13px;
+        background: none;
+        border: none;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 17px;
+        font-weight: 900;
+        color: #555;
+        cursor: pointer;
+        transition: color 0.2s;
+      }
+      .m-close:hover {
+        color: #fff;
+      }
+      .m-skinbox {
+        background: linear-gradient(135deg, #111, #1a2a3a);
+        height: 120px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #222;
+      }
+      .m-skinbox img {
+        height: 100px;
+        width: auto;
+        image-rendering: pixelated;
+        filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
+      }
+      .m-pseudo {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--cyan);
+        margin-bottom: 4px;
+      }
+      .m-nom {
+        font-family: "Clash Display", "Barlow Condensed", sans-serif;
+        font-size: 26px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: -0.02em;
+        color: #fff;
+        line-height: 1;
+        margin-bottom: 8px;
+      }
+      .m-badge {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        padding: 3px 9px;
+        display: inline-block;
+      }
+      .m-body {
+        padding: 22px 24px;
+      }
+      .m-lbl {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--cyan);
+        margin-bottom: 6px;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 4px;
+      }
+      .m-bio {
+        font-size: 14px;
+        color: #333;
+        line-height: 1.75;
+        margin-bottom: 18px;
+      }
+      .m-link {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 10px 13px;
+        background: var(--offwhite);
+        border: 1px solid #ddd;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--gray);
+        transition:
+          border-color 0.2s,
+          color 0.2s;
+      }
+      .m-link:hover {
+        border-color: var(--cyan);
+        color: var(--cyan);
+      }
+      .m-del {
+        margin-top: 14px;
+        display: none;
+        width: 100%;
+        padding: 10px;
+        background: none;
+        border: 2px solid var(--red);
+        color: var(--red);
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .m-del:hover {
+        background: var(--red);
+        color: #fff;
+      }
+      .m-del.show {
+        display: block;
+      }
+      .add-sec {
+        padding: 0 0 56px;
+      }
+      .add-tog {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        cursor: pointer;
+        border: 2px solid var(--black);
+        padding: 14px 20px;
+        background: #fff;
+        transition: background 0.2s;
+        user-select: none;
+      }
+      .add-tog:hover {
+        background: var(--offwhite);
+      }
+      .add-ico {
+        width: 28px;
+        height: 28px;
+        background: var(--black);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 17px;
+        font-weight: 700;
+        flex-shrink: 0;
+        transition:
+          background 0.2s,
+          transform 0.3s;
+      }
+      .add-tog.open .add-ico {
+        background: var(--cyan);
+        color: var(--black);
+        transform: rotate(45deg);
+      }
+      .add-tog-t {
+        font-family: "Clash Display", "Barlow Condensed", sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: -0.01em;
+      }
+      .add-tog-s {
+        font-size: 12px;
+        color: var(--gray);
+        margin-top: 1px;
+      }
+      .fw {
+        background: #fff;
+        border: 2px solid var(--black);
+        border-top: none;
+        overflow: hidden;
+        max-height: 0;
+        transition: max-height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .fw.open {
+        max-height: 1100px;
+      }
+      .aform {
+        padding: 22px 24px 26px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .frow {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 13px;
+      }
+      .fg {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .fg.full {
+        grid-column: 1/-1;
+      }
+      .flbl {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--gray);
+      }
+      .flbl span {
+        color: var(--cyan);
+      }
+      .fi,
+      .fsel,
+      .fta {
+        border: 2px solid #e0e0e0;
+        padding: 10px 12px;
+        font-family: "Satoshi", sans-serif;
+        font-size: 14px;
+        color: var(--black);
+        background: var(--offwhite);
+        outline: none;
+        transition: border-color 0.2s;
+        width: 100%;
+      }
+      .fi:focus,
+      .fsel:focus,
+      .fta:focus {
+        border-color: var(--cyan);
+        background: #fff;
+      }
+      .fi.err {
+        border-color: var(--red);
+      }
+      .fta {
+        resize: vertical;
+        min-height: 76px;
+      }
+      .fsel {
+        cursor: pointer;
+      }
+      .cap-box {
+        background: var(--offwhite);
+        border: 2px solid #e0e0e0;
+        padding: 12px 14px;
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        flex-wrap: wrap;
+      }
+      .cap-q {
+        font-family: "Clash Display", sans-serif;
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--black);
+        flex-shrink: 0;
+      }
+      .cap-i {
+        border: 2px solid #ddd;
+        padding: 7px 11px;
+        font-family: "Satoshi", sans-serif;
+        font-size: 15px;
+        width: 72px;
+        text-align: center;
+        outline: none;
+        transition: border-color 0.2s;
+        background: #fff;
+      }
+      .cap-i:focus {
+        border-color: var(--cyan);
+      }
+      .cap-r {
+        background: none;
+        border: none;
+        font-size: 17px;
+        cursor: pointer;
+        color: var(--gray);
+        transition:
+          transform 0.3s,
+          color 0.2s;
+        flex-shrink: 0;
+      }
+      .cap-r:hover {
+        transform: rotate(180deg);
+        color: var(--cyan);
+      }
+      .fmsg {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        padding: 9px 13px;
+        display: none;
+      }
+      .fmsg.err {
+        background: #fff5f5;
+        border-left: 3px solid var(--red);
+        color: var(--red);
+        display: block;
+      }
+      .fmsg.ok {
+        background: #f0faf4;
+        border-left: 3px solid var(--green);
+        color: var(--green);
+        display: block;
+      }
+      .fmsg.info {
+        background: #f0f8ff;
+        border-left: 3px solid var(--cyan);
+        color: var(--cyan);
+        display: block;
+      }
+      .cd-wrap {
+        background: #eee;
+        height: 3px;
+        overflow: hidden;
+      }
+      .cd-bar {
+        height: 100%;
+        background: var(--cyan);
+        width: 0%;
+        transition: width 0.5s linear;
+      }
+      .fsub {
+        background: var(--black);
+        color: #fff;
+        border: none;
+        padding: 13px 26px;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        cursor: pointer;
+        align-self: flex-start;
+        transition:
+          background 0.2s,
+          transform 0.2s;
+      }
+      .fsub:hover:not(:disabled) {
+        background: var(--cyan);
+        color: var(--black);
+        transform: scale(0.98);
+      }
+      .fsub:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      .fnote {
+        font-size: 11px;
+        color: #bbb;
+        line-height: 1.6;
+      }
+      .adm-sec {
+        padding: 0 0 44px;
+      }
+      .adm-tog {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        cursor: pointer;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--gray);
+        margin-bottom: 7px;
+      }
+      .adm-tog:hover {
+        color: var(--black);
+      }
+      .adm-f {
+        display: none;
+        gap: 9px;
+        align-items: center;
+      }
+      .adm-f.show {
+        display: flex;
+      }
+      .adm-i {
+        border: 2px solid #ddd;
+        padding: 8px 11px;
+        font-family: "Satoshi", sans-serif;
+        font-size: 13px;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      .adm-i:focus {
+        border-color: var(--cyan);
+      }
+      .adm-btn {
+        background: var(--black);
+        color: #fff;
+        border: none;
+        padding: 8px 16px;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .adm-btn:hover {
+        background: var(--cyan);
+        color: var(--black);
+      }
+      .toast {
+        position: fixed;
+        bottom: 22px;
+        right: 22px;
+        background: var(--black);
+        color: #fff;
+        padding: 11px 16px;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        border-left: 3px solid var(--cyan);
+        z-index: 9999;
+        transform: translateX(140%);
+        transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .toast.show {
+        transform: translateX(0);
+      }
+      .toast.err {
+        border-color: var(--red);
+      }
+      .pend {
+        background: #fffbea;
+        border: 2px solid #f0c000;
+        border-left: 4px solid #f0c000;
+        padding: 12px 18px;
+        margin-bottom: 20px;
+        font-size: 13px;
+        color: #7a6000;
+        display: none;
+      }
+      .pend.show {
+        display: block;
+      }
+      footer {
+        background: var(--black);
+        color: #fff;
+        padding: 22px 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .f-brand {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--cyan);
+      }
+      .f-copy {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #444;
+      }
+      @media (max-width: 680px) {
+        .container {
+          padding: 0 12px;
+        }
+        .h-top {
+          padding: 5px 12px;
+          font-size: 9px;
+        }
+        .h-center {
+          padding: 9px 12px;
+        }
+        .hero {
+          padding: 34px 12px;
+        }
+        .frow {
+          grid-template-columns: 1fr;
+        }
+        .m-head {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+        footer {
+          flex-direction: column;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      const CFG = {
+        GH_USER: "taikeo",
+        GH_REPO: "karmine-recensement",
+        GH_BRANCH: "main",
+        DATA_FILE: "data.json",
+        ADMIN_PWD: "Karmine2026",
+        MAX_SESSION: 3,
+        COOLDOWN: 5 * 60 * 1000,
+        BANNED: [
+          "merde",
+          "putain",
+          "connard",
+          "salope",
+          "fdp",
+          "nique",
+          "enculé",
+          "pd",
+          "nazi",
+          "hitler",
+          "kys",
+          "suicide",
+        ],
+      };
+    </script>
+
+    <header>
+      <div class="h-top">
+        <span>🗂️ Registre officiel de Karminéa</span>
+        <a href="https://taikeo.github.io/KarmineDechaine/" target="_blank"
+          >← Le Karmine Déchaîné</a
+        >
+      </div>
+      <div class="h-center">
+        <div class="h-logo">Karmine<em>Déchaîné</em></div>
+        <div class="h-badge">Recensement</div>
+      </div>
+    </header>
+
+    <div class="ticker">
+      <div class="t-label">Registre</div>
+      <div class="t-track">
+        <span>Registre officiel des habitants de Karminéa</span>
+        <span>Recherchez par pseudo Minecraft ou nom RP</span>
+        <span>Toute fiche est soumise à validation avant publication</span>
+        <span>Les fiches non conformes seront refusées</span>
+        <span>Registre officiel des habitants de Karminéa</span>
+        <span>Recherchez par pseudo Minecraft ou nom RP</span>
+        <span>Toute fiche est soumise à validation avant publication</span>
+        <span>Les fiches non conformes seront refusées</span>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="h-eye">Karminéa — Serveur RP</div>
+      <h1>Registre des<br /><em>habitants</em></h1>
+      <p class="h-sub">
+        Le recensement officiel de tous les citoyens de Karminéa. Retrouvez
+        n'importe quel habitant par son pseudo ou son nom RP.
+      </p>
+      <div class="h-stats">
+        <div>
+          <div class="sn" id="stat-t">—</div>
+          <div class="sl">Recensés</div>
+        </div>
+        <div class="sdiv"></div>
+        <div>
+          <div class="sn" id="stat-v">—</div>
+          <div class="sl">En vie</div>
+        </div>
+        <div class="sdiv"></div>
+        <div>
+          <div class="sn" id="stat-m">—</div>
+          <div class="sl">Décédés</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="search-sec">
+        <div class="search-bar">
+          <input
+            id="si"
+            type="text"
+            placeholder="Pseudo Minecraft ou nom RP…"
+            autocomplete="off"
+          />
+          <button onclick="doSearch()">Rechercher</button>
+        </div>
+        <div class="filters">
+          <button class="fb active" onclick="setFilter('tous', this)">
+            Tous
+          </button>
+          <button class="fb" onclick="setFilter('vivant', this)">
+            🟢 Vivants
+          </button>
+          <button class="fb" onclick="setFilter('mort', this)">
+            🔴 Décédés
+          </button>
+          <button class="fb" onclick="setFilter('disparu', this)">
+            🟠 Disparus
+          </button>
+          <button class="fb" onclick="setFilter('inconnu', this)">
+            ⚫ Inconnu
+          </button>
+        </div>
+      </div>
+
+      <div id="pend" class="pend">
+        ⏳ <strong>Fiche soumise !</strong> Elle sera visible après validation
+        par un administrateur.
+      </div>
+
+      <div class="sec-h">
+        <span class="sec-t">Habitants recensés</span
+        ><span class="sec-c" id="count">—</span>
+      </div>
+      <div id="grid" class="grid"></div>
+      <div id="empty" class="empty" style="display: none">
+        <div class="e-icon">🔍</div>
+        <div class="e-title">Aucun résultat</div>
+        <div class="e-sub" id="esub">Aucun habitant ne correspond.</div>
+      </div>
+
+      <!-- FORMULAIRE -->
+      <div class="add-sec">
+        <div class="sec-h"><span class="sec-t">Ajouter un habitant</span></div>
+        <div class="add-tog" id="atog" onclick="toggleForm()">
+          <div class="add-ico" id="aico">+</div>
+          <div>
+            <div class="add-tog-t">Enregistrer un citoyen</div>
+            <div class="add-tog-s">
+              Soumettez une fiche — elle sera validée avant publication
+            </div>
+          </div>
+        </div>
+        <div class="fw" id="fw">
+          <form
+            class="aform"
+            id="aform"
+            onsubmit="submitFiche(event)"
+            novalidate
+          >
+            <div id="fmsg" class="fmsg"></div>
+            <div class="frow">
+              <div class="fg">
+                <label class="flbl">Pseudo Minecraft <span>*</span></label>
+                <input
+                  class="fi"
+                  id="fp"
+                  type="text"
+                  placeholder="ex: Taikeo"
+                  maxlength="16"
+                  autocomplete="off"
+                  required
+                />
+              </div>
+              <div class="fg">
+                <label class="flbl">Nom RP <span>*</span></label>
+                <input
+                  class="fi"
+                  id="fn"
+                  type="text"
+                  placeholder="ex: Victor Larène"
+                  maxlength="50"
+                  required
+                />
+              </div>
+            </div>
+            <div class="fg">
+              <label class="flbl">Statut</label>
+              <select class="fsel" id="fs">
+                <option value="vivant">🟢 Vivant</option>
+                <option value="mort">🔴 Décédé</option>
+                <option value="disparu">🟠 Disparu</option>
+                <option value="inconnu">⚫ Inconnu</option>
+              </select>
+            </div>
+            <div class="fg full">
+              <label class="flbl"
+                >Description / Bio
+                <span style="color: #bbb; font-size: 9px"
+                  >(max 500 car.)</span
+                ></label
+              >
+              <textarea
+                class="fta"
+                id="fb"
+                placeholder="Décrivez le personnage…"
+                maxlength="500"
+              ></textarea>
+              <span
+                id="bc"
+                style="
+                  font-size: 11px;
+                  color: #bbb;
+                  text-align: right;
+                  font-family: &quot;Barlow Condensed&quot;, sans-serif;
+                  letter-spacing: 0.1em;
+                "
+                >0 / 500</span
+              >
+            </div>
+            <div class="fg full">
+              <label class="flbl">Vérification anti-spam <span>*</span></label>
+              <div class="cap-box">
+                <span class="cap-q" id="cq">? = ?</span>
+                <input
+                  class="cap-i"
+                  id="ci"
+                  type="number"
+                  placeholder="?"
+                  required
+                />
+                <button
+                  type="button"
+                  class="cap-r"
+                  onclick="newCap()"
+                  title="Nouvelle question"
+                >
+                  🔄
+                </button>
+              </div>
+            </div>
+            <div id="cdwrap" style="display: none">
+              <div class="fmsg info" style="display: block">
+                ⏱ Patientez avant de soumettre une nouvelle fiche.
+              </div>
+              <div class="cd-wrap" style="margin-top: 6px">
+                <div class="cd-bar" id="cdb"></div>
+              </div>
+            </div>
+            <div>
+              <button type="submit" class="fsub" id="fsub">
+                Soumettre la fiche →
+              </button>
+              <p class="fnote" style="margin-top: 9px">
+                ⚠ Toute fiche est soumise à validation. Fiches inappropriées,
+                doublons et spam seront refusés. Max
+                <strong>3 soumissions par session</strong>,
+                <strong>5 minutes</strong> entre chaque.
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- ADMIN -->
+      <div class="adm-sec">
+        <div class="sec-h"><span class="sec-t">Administration</span></div>
+        <div class="adm-tog" onclick="toggleAdm()">🔐 Accès administrateur</div>
+        <div class="adm-f" id="admf">
+          <input
+            type="password"
+            class="adm-i"
+            id="apwd"
+            placeholder="Mot de passe admin"
+          />
+          <button class="adm-btn" onclick="unlockAdm()">Déverrouiller</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="f-brand">Le Karmine Déchaîné — Registre de Karminéa</div>
+      <div class="f-copy">Vérité, courage, encre.</div>
+    </footer>
+
+    <!-- MODAL -->
+    <div class="overlay" id="ov" onclick="closeMod(event)">
+      <div class="modal">
+        <div class="m-head">
+          <button class="m-close" onclick="closeModDirect()">✕</button>
+          <div class="m-skinbox">
+            <img id="msk" src="" alt="" onerror="this.style.display = 'none'" />
+          </div>
+          <div>
+            <div class="m-pseudo" id="mps"></div>
+            <div class="m-nom" id="mno"></div>
+            <div class="m-badge" id="mba"></div>
+          </div>
+        </div>
+        <div class="m-body">
+          <div class="m-lbl">Description</div>
+          <div class="m-bio" id="mbi"></div>
+          <a class="m-link" id="mnmc" href="#" target="_blank"
+            >🔗 &nbsp;Voir le profil sur NameMC</a
+          >
+          <button class="m-del" id="mdel" onclick="delFiche()">
+            🗑 Supprimer cette fiche (admin)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+      /* ── ÉTAT ── */
+      let DATA = [],
+        filt = "tous",
+        query = "",
+        modIdx = -1,
+        isAdm = false;
+      let capAns = 0;
+      let sessAdds = +sessionStorage.getItem("kd-adds") || 0;
+      let lastAdd = +sessionStorage.getItem("kd-last") || 0;
+      let cdInt = null;
+
+      /* ── HELPERS ── */
+      const esc = (s) =>
+        s
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      const skin = (p) => `https://mc-heads.net/body/${p}/100`;
+      const ST = {
+        vivant: {
+          cls: "sv",
+          lbl: "Vivant",
+          sty: "background:#00c853;color:#000",
+        },
+        mort: {
+          cls: "sm",
+          lbl: "Décédé",
+          sty: "background:#e53935;color:#fff",
+        },
+        disparu: {
+          cls: "sd",
+          lbl: "Disparu",
+          sty: "background:#ff6b00;color:#fff",
+        },
+        inconnu: {
+          cls: "si",
+          lbl: "Inconnu",
+          sty: "background:#555;color:#fff",
+        },
+      };
+      const st = (s) => ST[s] || ST.inconnu;
+
+      /* ── LOAD ── */
+      async function load() {
+        try {
+          const r = await fetch(
+            `https://raw.githubusercontent.com/${CFG.GH_USER}/${CFG.GH_REPO}/${CFG.GH_BRANCH}/${CFG.DATA_FILE}?t=${Date.now()}`,
+          );
+          DATA = r.ok ? await r.json() : [];
+        } catch {
+          DATA = [];
+        }
+        render();
+        stats();
+      }
+
+      /* ── RENDER ── */
+      function render() {
+        const g = document.getElementById("grid");
+        const e = document.getElementById("empty");
+        const q = query.toLowerCase();
+        const filtered = DATA.filter((p) => {
+          const ms =
+            !q ||
+            p.pseudo.toLowerCase().includes(q) ||
+            p.nom.toLowerCase().includes(q);
+          const mf = filt === "tous" || p.statut === filt;
+          return ms && mf;
+        });
+        document.getElementById("count").textContent = filtered.length;
+        if (!filtered.length) {
+          g.style.display = "none";
+          e.style.display = "block";
+          document.getElementById("esub").textContent =
+            DATA.length === 0
+              ? "Aucun habitant recensé. Soyez le premier !"
+              : "Aucun résultat pour cette recherche.";
+          return;
+        }
+        g.style.display = "grid";
+        e.style.display = "none";
+        g.innerHTML = filtered
+          .map((p) => {
+            const i = DATA.indexOf(p);
+            const s = st(p.statut);
+            return `<div class="card" onclick="openMod(${i})">
+      <div class="c-skin">
+        <img src="${skin(p.pseudo)}" alt="${esc(p.pseudo)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+        <div class="c-skin-ph" style="display:none">👤</div>
+        <div class="c-status ${s.cls}">${s.lbl}</div>
+      </div>
+      <div class="c-body">
+        <div class="c-pseudo">${esc(p.pseudo)}</div>
+        <div class="c-nom">${esc(p.nom)}</div>
+        ${p.bio ? `<div class="c-bio">${esc(p.bio)}</div>` : ""}
+      </div>
+      <div class="c-foot"><span>Karminéa</span><span class="c-more">Voir la fiche →</span></div>
+      <button class="c-report" onclick="report(event,${i})" title="Signaler">🚩</button>
+    </div>`;
+          })
+          .join("");
+      }
+
+      /* ── STATS ── */
+      function stats() {
+        document.getElementById("stat-t").textContent = DATA.length;
+        document.getElementById("stat-v").textContent = DATA.filter(
+          (p) => p.statut === "vivant",
+        ).length;
+        document.getElementById("stat-m").textContent = DATA.filter(
+          (p) => p.statut === "mort",
+        ).length;
+      }
+
+      /* ── SEARCH ── */
+      function doSearch() {
+        query = document.getElementById("si").value.trim();
+        render();
+      }
+      document.getElementById("si").addEventListener("input", (e) => {
+        query = e.target.value.trim();
+        render();
+      });
+      document.getElementById("si").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") doSearch();
+      });
+
+      /* ── FILTER ── */
+      function setFilter(f, b) {
+        filt = f;
+        document
+          .querySelectorAll(".fb")
+          .forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        render();
+      }
+
+      /* ── MODAL ── */
+      function openMod(i) {
+        const p = DATA[i];
+        modIdx = i;
+        const s = st(p.statut);
+        document.getElementById("mps").textContent = p.pseudo;
+        document.getElementById("mno").textContent = p.nom;
+        document.getElementById("mbi").textContent =
+          p.bio || "Aucune description disponible.";
+        document.getElementById("msk").src = skin(p.pseudo);
+        document.getElementById("mnmc").href =
+          `https://namemc.com/profile/${p.pseudo}`;
+        const b = document.getElementById("mba");
+        b.textContent = s.lbl;
+        b.setAttribute(
+          "style",
+          s.sty +
+            ";font-family:Barlow Condensed,sans-serif;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:3px 9px;display:inline-block",
+        );
+        document.getElementById("mdel").classList.toggle("show", isAdm);
+        document.getElementById("ov").classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      function closeMod(e) {
+        if (e.target === document.getElementById("ov")) closeModDirect();
+      }
+      function closeModDirect() {
+        document.getElementById("ov").classList.remove("open");
+        document.body.style.overflow = "";
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeModDirect();
+      });
+
+      /* ── SIGNALEMENT ── */
+      function report(e, i) {
+        e.stopPropagation();
+        const p = DATA[i];
+        const r = prompt(
+          `Signaler la fiche de "${p.nom}" (${p.pseudo}).\nPrécisez la raison :`,
+        );
+        if (r === null) return;
+        if (!r.trim()) {
+          toast("⚠ Précisez une raison.", true);
+          return;
+        }
+        const url = `https://github.com/${CFG.GH_USER}/${CFG.GH_REPO}/issues/new?title=${encodeURIComponent("[SIGNALEMENT] " + p.nom)}&body=${encodeURIComponent("Pseudo : " + p.pseudo + "\nNom RP : " + p.nom + "\nRaison : " + r)}`;
+        window.open(url, "_blank");
+        toast("✓ Signalement envoyé. Merci !");
+      }
+
+      /* ── SUPPRESSION ADMIN ── */
+      async function delFiche() {
+        if (!isAdm || modIdx < 0) return;
+        const p = DATA[modIdx];
+        if (!confirm(`Supprimer la fiche de "${p.nom}" ?`)) return;
+        const token = sessionStorage.getItem("kd-tok");
+        if (!token) {
+          toast("⚠ Token GitHub requis.", true);
+          return;
+        }
+        DATA.splice(modIdx, 1);
+        const ok = await pushData(
+          token,
+          `Suppression : ${p.nom} (${p.pseudo})`,
+        );
+        if (ok) {
+          closeModDirect();
+          render();
+          stats();
+          toast(`✓ Fiche de ${p.nom} supprimée.`);
+        } else {
+          DATA.splice(modIdx, 0, p);
+          toast("⚠ Erreur lors de la suppression.", true);
+        }
+      }
+
+      /* ── PUSH DATA (admin) ── */
+      async function pushData(token, msg) {
+        try {
+          const r1 = await fetch(
+            `https://api.github.com/repos/${CFG.GH_USER}/${CFG.GH_REPO}/contents/${CFG.DATA_FILE}`,
+            {
+              headers: {
+                Authorization: "token " + token,
+                Accept: "application/vnd.github.v3+json",
+              },
+            },
+          );
+          const d1 = await r1.json();
+          const r2 = await fetch(
+            `https://api.github.com/repos/${CFG.GH_USER}/${CFG.GH_REPO}/contents/${CFG.DATA_FILE}`,
+            {
+              method: "PUT",
+              headers: {
+                Authorization: "token " + token,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                message: msg,
+                content: btoa(
+                  unescape(encodeURIComponent(JSON.stringify(DATA, null, 2))),
+                ),
+                sha: d1.sha,
+                branch: CFG.GH_BRANCH,
+              }),
+            },
+          );
+          return r2.ok;
+        } catch {
+          return false;
+        }
+      }
+
+      /* ── FORM TOGGLE ── */
+      function toggleForm() {
+        document.getElementById("fw").classList.toggle("open");
+        document.getElementById("atog").classList.toggle("open");
+      }
+
+      /* ── CAPTCHA ── */
+      function newCap() {
+        const a = Math.floor(Math.random() * 12) + 1,
+          b = Math.floor(Math.random() * 12) + 1;
+        const ops = [
+          { q: `${a} + ${b}`, r: a + b },
+          { q: `${a + b} - ${b}`, r: a },
+          { q: `${a} × ${b}`, r: a * b },
+        ];
+        const op = ops[Math.floor(Math.random() * ops.length)];
+        document.getElementById("cq").textContent = op.q + " = ?";
+        document.getElementById("ci").value = "";
+        capAns = op.r;
+      }
+      newCap();
+      document.getElementById("fb").addEventListener("input", function () {
+        document.getElementById("bc").textContent =
+          this.value.length + " / 500";
+      });
+
+      /* ── COOLDOWN ── */
+      function cdActive() {
+        return lastAdd > 0 && Date.now() - lastAdd < CFG.COOLDOWN;
+      }
+      function cdRemain() {
+        return Math.max(0, CFG.COOLDOWN - (Date.now() - lastAdd));
+      }
+      function startCd() {
+        const wrap = document.getElementById("cdwrap"),
+          bar = document.getElementById("cdb"),
+          btn = document.getElementById("fsub");
+        wrap.style.display = "block";
+        btn.disabled = true;
+        if (cdInt) clearInterval(cdInt);
+        cdInt = setInterval(() => {
+          const rem = cdRemain(),
+            pct = ((CFG.COOLDOWN - rem) / CFG.COOLDOWN) * 100;
+          bar.style.width = pct + "%";
+          const m = Math.floor(rem / 60000),
+            s = Math.floor((rem % 60000) / 1000);
+          btn.textContent = `Patienter ${m}:${s.toString().padStart(2, "0")}…`;
+          if (rem <= 0) {
+            clearInterval(cdInt);
+            wrap.style.display = "none";
+            btn.disabled = false;
+            btn.textContent = "Soumettre la fiche →";
+          }
+        }, 500);
+      }
+
+      /* ── VALIDATION ── */
+      function hasBanned(s) {
+        const l = s.toLowerCase();
+        return CFG.BANNED.some((w) => l.includes(w));
+      }
+      function validPseudo(p) {
+        return /^[a-zA-Z0-9_]{3,16}$/.test(p);
+      }
+      async function pseudoExists(p) {
+        try {
+          const r = await fetch(
+            `https://api.mojang.com/users/profiles/minecraft/${p}`,
+          );
+          return r.ok;
+        } catch {
+          return true;
+        }
+      }
+
+      /* ── SUBMIT ── */
+      async function submitFiche(e) {
+        e.preventDefault();
+        const pseudo = document.getElementById("fp").value.trim();
+        const nom = document.getElementById("fn").value.trim();
+        const statut = document.getElementById("fs").value;
+        const bio = document.getElementById("fb").value.trim();
+        const cap = parseInt(document.getElementById("ci").value);
+
+        const msg = (t, c) => {
+          const el = document.getElementById("fmsg");
+          el.className = "fmsg " + c;
+          el.textContent = t;
+          el.style.display = "block";
+        };
+
+        if (!pseudo || !nom) {
+          msg("⚠ Le pseudo et le nom RP sont obligatoires.", "err");
+          return;
+        }
+        if (!validPseudo(pseudo)) {
+          msg(
+            "⚠ Pseudo invalide (3-16 car., lettres/chiffres/_ uniquement).",
+            "err",
+          );
+          document.getElementById("fp").classList.add("err");
+          return;
+        }
+        document.getElementById("fp").classList.remove("err");
+        if (nom.length > 50) {
+          msg("⚠ Nom RP trop long (max 50 caractères).", "err");
+          return;
+        }
+        if (bio.length > 500) {
+          msg("⚠ Bio trop longue (max 500 caractères).", "err");
+          return;
+        }
+        if (hasBanned(pseudo) || hasBanned(nom) || hasBanned(bio)) {
+          msg("⚠ Contenu inapproprié détecté. Soumission refusée.", "err");
+          return;
+        }
+        if (DATA.find((p) => p.pseudo.toLowerCase() === pseudo.toLowerCase())) {
+          msg(`⚠ Le pseudo "${pseudo}" est déjà recensé.`, "err");
+          return;
+        }
+        if (DATA.find((p) => p.nom.toLowerCase() === nom.toLowerCase())) {
+          msg(`⚠ Le nom "${nom}" est déjà recensé.`, "err");
+          return;
+        }
+        if (sessAdds >= CFG.MAX_SESSION) {
+          msg(
+            `⚠ Limite de ${CFG.MAX_SESSION} soumissions par session atteinte.`,
+            "err",
+          );
+          return;
+        }
+        if (cdActive()) {
+          startCd();
+          return;
+        }
+        if (isNaN(cap) || cap !== capAns) {
+          msg("⚠ Réponse incorrecte au captcha.", "err");
+          newCap();
+          return;
+        }
+
+        const btn = document.getElementById("fsub");
+        btn.disabled = true;
+        btn.textContent = "Vérification du pseudo…";
+        msg("⏳ Vérification du pseudo Minecraft…", "info");
+
+        const exists = await pseudoExists(pseudo);
+        if (!exists) {
+          msg(`⚠ Le pseudo "${pseudo}" n'existe pas sur Minecraft.`, "err");
+          btn.disabled = false;
+          btn.textContent = "Soumettre la fiche →";
+          return;
+        }
+
+        btn.textContent = "Envoi en cours…";
+        const fiche = {
+          id: `${pseudo.toLowerCase()}-${Date.now()}`,
+          pseudo,
+          nom,
+          statut,
+          bio,
+          date: new Date().toISOString(),
+        };
+        const ok = await createIssue(fiche);
+
+        if (ok) {
+          sessAdds++;
+          sessionStorage.setItem("kd-adds", sessAdds);
+          lastAdd = Date.now();
+          sessionStorage.setItem("kd-last", lastAdd);
+          e.target.reset();
+          newCap();
+          document.getElementById("bc").textContent = "0 / 500";
+          document.getElementById("pend").classList.add("show");
+          msg("✓ Fiche soumise ! Elle sera visible après validation.", "ok");
+          toggleForm();
+          startCd();
+        } else {
+          btn.disabled = false;
+          btn.textContent = "Soumettre la fiche →";
+        }
+      }
+
+      /* ── CRÉER ISSUE GITHUB ── */
+      async function createIssue(f) {
+        try {
+          const r = await fetch(
+            `https://api.github.com/repos/${CFG.GH_USER}/${CFG.GH_REPO}/issues`,
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Accept: "application/vnd.github.v3+json",
+              },
+              body: JSON.stringify({
+                title: `[RECENSEMENT] ${f.nom} (${f.pseudo})`,
+                body: `## Nouvelle fiche soumise\n\n**Pseudo :** ${f.pseudo}\n**Nom RP :** ${f.nom}\n**Statut :** ${f.statut}\n**Bio :** ${f.bio || "_Aucune_"}\n\n---\n\`\`\`json\n${JSON.stringify(f, null, 2)}\n\`\`\`\n\n> ✅ Pour valider : ajouter cette entrée dans \`data.json\` et fermer l'issue.\n> ❌ Pour refuser : fermer l'issue sans modification.`,
+                labels: ["recensement", "en-attente"],
+              }),
+            },
+          );
+          return r.ok || r.status === 422; // 422 = labels inexistants mais issue créée quand même
+        } catch {
+          toast("⚠ Erreur réseau. Réessayez.", "err");
+          return false;
+        }
+      }
+
+      /* ── ADMIN ── */
+      function toggleAdm() {
+        document.getElementById("admf").classList.toggle("show");
+      }
+      function unlockAdm() {
+        if (document.getElementById("apwd").value === CFG.ADMIN_PWD) {
+          isAdm = true;
+          const tok = prompt(
+            "Token GitHub (pour supprimer des fiches) :\n\ngithub.com → Settings → Developer settings → Personal access tokens → Fine-grained\nPermissions : Contents (Read & Write)",
+          );
+          if (tok) sessionStorage.setItem("kd-tok", tok);
+          toast("✓ Mode admin activé.");
+          document.getElementById("admf").classList.remove("show");
+        } else {
+          toast("⚠ Mot de passe incorrect.", true);
+        }
+      }
+
+      /* ── TOAST ── */
+      function toast(msg, isErr = false) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.className = "toast" + (isErr ? " err" : "");
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 3500);
+      }
+
+      /* ── INIT ── */
+      load();
+      if (cdActive()) startCd();
+    </script>
+  </body>
+</html>
